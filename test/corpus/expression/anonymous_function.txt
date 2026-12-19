@@ -347,3 +347,55 @@ end
           (integer)))
       (body
         (integer)))))
+
+=====================================
+trailing semicolon before end
+=====================================
+
+fn -> 1;
+end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (body
+        (integer)))))
+
+=====================================
+trailing semicolon on one line
+=====================================
+
+fn -> 1; end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (body
+        (integer)))))
+
+=====================================
+trailing semicolon after multiple clauses
+=====================================
+
+fn x -> x;
+  y -> y;
+end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (arguments
+        (identifier))
+      (body
+        (identifier)))
+    (stab_clause
+      (arguments
+        (identifier))
+      (body
+        (identifier)))))
