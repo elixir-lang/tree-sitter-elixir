@@ -68,6 +68,10 @@
             "named": true
           },
           {
+            "type": "keywords",
+            "named": true
+          },
+          {
             "type": "list",
             "named": true
           },
