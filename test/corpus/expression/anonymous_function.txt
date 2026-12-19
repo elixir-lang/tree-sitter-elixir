@@ -311,6 +311,69 @@ end
         (identifier)))))
 
 =====================================
+with guard / keyword list after parenthesised arguments
+=====================================
+
+fn (x) when k: a -> 2 end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (binary_operator
+        (arguments
+          (identifier))
+        (keywords
+          (pair
+            (keyword)
+            (identifier))))
+      (body
+        (integer)))))
+
+=====================================
+with guard / multiple keywords after parenthesised arguments
+=====================================
+
+fn (x) when a: b, c: d -> 2 end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (binary_operator
+        (arguments
+          (identifier))
+        (keywords
+          (pair
+            (keyword)
+            (identifier))
+          (pair
+            (keyword)
+            (identifier))))
+      (body
+        (integer)))))
+
+=====================================
+with guard / expression after parenthesised arguments is unchanged
+=====================================
+
+fn (x) when k -> 2 end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (binary_operator
+        (arguments
+          (identifier))
+        (identifier))
+      (body
+        (integer)))))
+
+=====================================
 pattern matching
 =====================================
 
