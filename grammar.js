@@ -125,6 +125,9 @@ module.exports = grammar({
     // See Ref 3. in the docs
     $._before_unary_op,
 
+    // Inline whitespace before `[` after an expression that is not a call
+    $._before_spaced_access,
+
     // See Ref 4. in the docs
     $._not_in,
 
@@ -226,6 +229,7 @@ module.exports = grammar({
         $.dot,
         $.call,
         $.access_call,
+        alias($._spaced_access_call, $.access_call),
         $.anonymous_function,
       ),
 
@@ -745,6 +749,44 @@ module.exports = grammar({
           "]",
         ),
       ),
+
+    // Elixir accepts whitespace before `[` after a literal or a capture, but
+    // not after a plain identifier, where `foo [1]` is a call. Only the
+    // non-identifier targets listed here take the spaced form.
+    _spaced_access_call: ($) =>
+      prec(
+        PREC.ACCESS,
+        seq(
+          field("target", $._spaced_access_target),
+          $._before_spaced_access,
+          "[",
+          field("key", $._expression),
+          "]",
+        ),
+      ),
+
+    _spaced_access_target: ($) =>
+      choice(
+        $.list,
+        $.tuple,
+        $.bitstring,
+        $.map,
+        $.block,
+        $.string,
+        $.charlist,
+        $.sigil,
+        $.integer,
+        $.float,
+        $.char,
+        $.boolean,
+        $.nil,
+        $._atom,
+        $.access_call,
+        alias($._capture_integer, $.unary_operator),
+      ),
+
+    _capture_integer: ($) =>
+      unaryOp($, prec, PREC.CAPTURE_OPERAND, "&", $.integer),
 
     stab_clause: ($) =>
       // Right precedence, because we want to consume body if any

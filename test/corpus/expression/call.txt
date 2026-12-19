@@ -813,6 +813,91 @@ map [key]
         (identifier)))))
 
 =====================================
+access syntax / allows whitespace after a literal
+=====================================
+
+[1] [2]
+[info] [:foo]
+"a" [2]
+
+---
+
+(source
+  (access_call
+    target: (list
+      (integer))
+    key: (integer))
+  (access_call
+    target: (list
+      (identifier))
+    key: (atom))
+  (access_call
+    target: (string
+      (quoted_content))
+    key: (integer)))
+
+=====================================
+access syntax / allows whitespace after a capture
+=====================================
+
+&1 [:foo]
+&1 [2]
+
+---
+
+(source
+  (access_call
+    target: (unary_operator
+      operand: (integer))
+    key: (atom))
+  (access_call
+    target: (unary_operator
+      operand: (integer))
+    key: (integer)))
+
+=====================================
+access syntax / whitespace before bracket stays a call after an identifier
+=====================================
+
+x [2]
+foo [1]
+
+---
+
+(source
+  (call
+    target: (identifier)
+    (arguments
+      (list
+        (integer))))
+  (call
+    target: (identifier)
+    (arguments
+      (list
+        (integer)))))
+
+=====================================
+access syntax / newline before bracket starts a new list
+=====================================
+
+[1]
+[2]
+{1}
+  [2]
+
+---
+
+(source
+  (list
+    (integer))
+  (list
+    (integer))
+  (tuple
+    (integer))
+  (list
+    (integer)))
+
+=====================================
 access syntax / precedence with dot call
 =====================================
 
