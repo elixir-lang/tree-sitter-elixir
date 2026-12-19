@@ -956,3 +956,49 @@ end
             right: (list)))
         right: (body
           (identifier))))))
+
+=====================================
+stab clause / trailing semicolon before end
+=====================================
+
+fun do
+  x -> x;
+end
+
+---
+
+(source
+  (call
+    (identifier)
+    (do_block
+      (stab_clause
+        (arguments
+          (identifier))
+        (body
+          (identifier))))))
+
+=====================================
+stab clause / multiple clauses with trailing semicolon before end
+=====================================
+
+fun do
+  x -> x;
+  y -> y;
+end
+
+---
+
+(source
+  (call
+    (identifier)
+    (do_block
+      (stab_clause
+        (arguments
+          (identifier))
+        (body
+          (identifier)))
+      (stab_clause
+        (arguments
+          (identifier))
+        (body
+          (identifier))))))
