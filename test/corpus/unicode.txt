@@ -107,3 +107,48 @@ olá
   (identifier)
   (identifier)
   (identifier))
+
+=====================================
+variable starting with CJK or Hangul
+=====================================
+
+中 = 1
+한 = 1
+𠜎 = 1
+
+---
+
+(source
+  (binary_operator
+    left: (identifier)
+    right: (integer))
+  (binary_operator
+    left: (identifier)
+    right: (integer))
+  (binary_operator
+    left: (identifier)
+    right: (integer)))
+
+=====================================
+variable ending in punctuation after CJK
+=====================================
+
+中!
+
+---
+
+(source
+  (identifier))
+
+=====================================
+alias starting with an uppercase letter is unchanged
+=====================================
+
+Foo = 1
+
+---
+
+(source
+  (binary_operator
+    left: (alias)
+    right: (integer)))
