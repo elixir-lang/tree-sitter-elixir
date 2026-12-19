@@ -258,7 +258,7 @@ module.exports = grammar({
 
     float: ($) => token(FLOAT),
 
-    char: ($) => /\?(.|\\.)/,
+    char: ($) => /\?([^\\]|\\.)/,
 
     boolean: ($) => choice("true", "false"),
 

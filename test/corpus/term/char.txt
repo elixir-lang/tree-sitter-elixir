@@ -53,3 +53,29 @@ list of char literals
     (char)
     (char)
     (char)))
+
+=====================================
+newline character
+=====================================
+
+x = ?
+
+---
+
+(source
+  (binary_operator
+    left: (identifier)
+    right: (char)))
+
+=====================================
+space character followed by char in list
+=====================================
+
+[? , ?a]
+
+---
+
+(source
+  (list
+    (char)
+    (char)))
