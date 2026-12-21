@@ -149,6 +149,57 @@ end
         (identifier)))))
 
 =====================================
+trailing semicolon before end
+=====================================
+
+fn -> 1;
+end
+
+fn -> 1; end
+
+fn x -> x;
+  y -> y;
+end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (body
+        (integer))))
+  (anonymous_function
+    (stab_clause
+      (body
+        (integer))))
+  (anonymous_function
+    (stab_clause
+      (arguments
+        (identifier))
+      (body
+        (identifier)))
+    (stab_clause
+      (arguments
+        (identifier))
+      (body
+        (identifier)))))
+
+=====================================
+[error] duplicate semicolon before end
+=====================================
+
+fn -> 1;; end
+
+---
+
+(source
+  (ERROR
+    (stab_clause
+      (body
+        (integer)))
+    (identifier)))
+
+=====================================
 many clauses
 =====================================
 

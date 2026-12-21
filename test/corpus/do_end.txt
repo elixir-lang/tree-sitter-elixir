@@ -722,6 +722,44 @@ end
         (body)))))
 
 =====================================
+stab clause / edge cases / trailing semicolon before end
+=====================================
+
+fun do
+  x -> x;
+end
+
+fun do
+  x -> x;
+  y -> y;
+end
+
+---
+
+(source
+  (call
+    (identifier)
+    (do_block
+      (stab_clause
+        (arguments
+          (identifier))
+        (body
+          (identifier)))))
+  (call
+    (identifier)
+    (do_block
+      (stab_clause
+        (arguments
+          (identifier))
+        (body
+          (identifier)))
+      (stab_clause
+        (arguments
+          (identifier))
+        (body
+          (identifier))))))
+
+=====================================
 pattern matching
 =====================================
 

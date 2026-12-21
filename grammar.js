@@ -235,7 +235,7 @@ module.exports = grammar({
         optional($._terminator),
         optional(
           choice(
-            sep1(choice($.stab_clause), $._terminator),
+            $._stab_clauses,
             seq(
               sep1(choice($._expression), $._terminator),
               optional($._terminator),
@@ -754,6 +754,11 @@ module.exports = grammar({
         ),
       ),
 
+    // After a trailing semicolon in the body, a newline can look like
+    // a separator between clauses. Allow it even without another clause.
+    _stab_clauses: ($) =>
+      seq(sep1($.stab_clause, $._terminator), repeat(NEWLINE)),
+
     stab_clause: ($) =>
       // Right precedence, because we want to consume body if any
       prec.right(
@@ -857,7 +862,7 @@ module.exports = grammar({
         "fn",
         optional($._terminator),
         // See Ref 8. in the docs
-        optional(sep1($.stab_clause, $._terminator)),
+        optional($._stab_clauses),
         "end",
       ),
 
@@ -906,7 +911,7 @@ function callKeywordBlock($, start) {
     optional($._terminator),
     optional(
       choice(
-        sep1(choice($.stab_clause), $._terminator),
+        $._stab_clauses,
         seq(
           sep1(choice($._expression), $._terminator),
           optional($._terminator),

@@ -96,6 +96,23 @@ trailing semicolon
     (integer)))
 
 =====================================
+stab clause / trailing semicolon
+=====================================
+
+(x -> x;
+)
+
+---
+
+(source
+  (block
+    (stab_clause
+      (arguments
+        (identifier))
+      (body
+        (identifier)))))
+
+=====================================
 stab clause / multiple clauses
 =====================================
 
