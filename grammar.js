@@ -248,7 +248,7 @@ module.exports = grammar({
     identifier: ($) =>
       choice(
         // See Ref 6. in the docs
-        /[_\p{Ll}\p{Lm}\p{Lo}\p{Nl}\u1885\u1886\u2118\u212E\u309B\u309C][\p{ID_Continue}]*[?!]?/u,
+        /(?:_|[^\P{ID_Start}\p{Lu}\p{Lt}])[\p{ID_Continue}]*[?!]?/u,
         "...",
       ),
 

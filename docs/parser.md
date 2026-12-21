@@ -196,50 +196,13 @@ they match the ranges listed in the Elixir docs.
 For atoms this translates to a clean regular expression.
 
 For variables however, we want to exclude uppercase (`\p{Lu}`) and titlecase (`\p{Lt}`)
-categories from `\p{ID_Start}`. As already mentioned, we cannot use group subtraction
-in the regular expression, so instead we need to create a suitable group of characters
-on our own.
+categories from `\p{ID_Start}`. We use double negation to do this.
 
-After removing the uppercase/titlecase categories from `[\p{ID_Start}]`, we obtain the
-following group:
+`(?:_|[^\P{ID_Start}\p{Lu}\p{Lt}])`
 
-`[\p{Ll}\p{Lm}\p{Lo}\p{Nl}\p{Other_ID_Start}-\p{Pattern_Syntax}-\p{Pattern_White_Space}]`
-
-At the time of writing the subtracted groups actually only remove a single character:
-
-```elixir
-Mix.install([{:unicode_set, "~> 1.1"}])
-
-Unicode.Set.to_utf8_char(
-  "[[[:Ll:][:Lm:][:Lo:][:Nl:][:Other_ID_Start:]] & [[:Pattern_Syntax:][:Pattern_White_Space:]]]"
-)
-#=> {:ok, [11823]}
-```
-
-Consequently, by removing the subtraction we allow just one additional (not common) character,
-which is perfectly acceptable.
-
-It's important to note that JavaScript regular expressions don't support the `\p{Other_ID_Start}`
-unicode category. Fortunately this category is a small set of characters introduces for
-[backward compatibility](https://unicode.org/reports/tr31/#Backward_Compatibility), so we can
-enumerate it manually:
-
-```elixir
-Mix.install([{:unicode_set, "~> 1.1"}])
-
-Unicode.Set.to_utf8_char("[[[:Other_ID_Start:]] - [[:Pattern_Syntax:][:Pattern_White_Space:]]]")
-|> elem(1)
-|> Enum.flat_map(fn
-  n when is_number(n) -> [n]
-  range -> range
-end)
-|> Enum.map(&Integer.to_string(&1, 16))
-#=> ["1885", "1886", "2118", "212E", "309B", "309C"]
-```
-
-Finally, we obtain this regular expression group for variable `<Start>`:
-
-`[\p{Ll}\p{Lm}\p{Lo}\p{Nl}\u1885\u1886\u2118\u212E\u309B\u309C]`
+The `\P{ID_Start}` property matches characters outside `ID_Start`. The outer
+`[^…]` excludes those characters as well as uppercase and titlecase letters.
+The `_` alternative allows an underscore.
 
 ### Ref 7. Keyword token
 

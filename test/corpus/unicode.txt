@@ -100,10 +100,18 @@ variable
 time_μs
 こんにちは世界
 olá
+中
+한
+𠜎
+中!
 
 ---
 
 (source
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
   (identifier)
   (identifier)
   (identifier))
