@@ -1,6 +1,6 @@
 # Syntax highlighting
 
-For detailed introduction see the official guide on [Syntax highlighting](https://tree-sitter.github.io/tree-sitter/syntax-highlighting).
+For detailed introduction see the official guide on [Syntax highlighting](https://tree-sitter.github.io/tree-sitter/3-syntax-highlighting.html).
 
 Briefly speaking, Tree-sitter uses the rules in `queries/highlights.scm` to annotate nodes
 with specific tokens, then it maps those tokens to formatting style according to user-defined
