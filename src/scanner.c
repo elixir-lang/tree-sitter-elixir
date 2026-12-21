@@ -29,6 +29,8 @@ enum TokenType {
 
   BEFORE_UNARY_OPERATOR,
 
+  BEFORE_LIST,
+
   NOT_IN,
 
   QUOTED_ATOM_START,
@@ -555,6 +557,7 @@ static bool scan(TSLexer *lexer, const bool *valid_symbols) {
   }
 
   bool starts_with_inline_whitespace = is_inline_whitespace(lexer->lookahead);
+  bool skipped_whitespace = false;
 
   // Skip escaped newlines so we can scan the next line for external tokens.
   while (is_inline_whitespace(lexer->lookahead) || lexer->lookahead == '\\') {
@@ -568,6 +571,15 @@ static bool scan(TSLexer *lexer, const bool *valid_symbols) {
       }
     }
     skip(lexer);
+    skipped_whitespace = true;
+  }
+
+  // See Ref 10. in the docs
+  if (skipped_whitespace && lexer->lookahead == '[' &&
+      valid_symbols[BEFORE_LIST]) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = BEFORE_LIST;
+    return true;
   }
 
   // Newline, which is either tokenized as a special newline or ignored

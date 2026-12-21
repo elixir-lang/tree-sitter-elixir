@@ -125,6 +125,9 @@ module.exports = grammar({
     // See Ref 3. in the docs
     $._before_unary_op,
 
+    // See Ref 10. in the docs
+    $._before_list,
+
     // See Ref 4. in the docs
     $._not_in,
 
@@ -391,7 +394,13 @@ module.exports = grammar({
         token.immediate(/:\s/),
       ),
 
-    list: ($) => seq("[", optional($._items_with_trailing_separator), "]"),
+    list: ($) =>
+      seq(
+        optional($._before_list),
+        "[",
+        optional($._items_with_trailing_separator),
+        "]",
+      ),
 
     tuple: ($) => seq("{", optional($._items_with_trailing_separator), "}"),
 
@@ -742,11 +751,14 @@ module.exports = grammar({
         PREC.ACCESS,
         seq(
           field("target", $._expression),
-          token.immediate("["),
-          field(
-            "key",
-            choice(
-              $._expression,
+          // The immediate token forces access in `foo[1]`. Without it,
+          // `foo[1, 2]` could parse as a call with a list argument.
+          // The regular token allows whitespace, as in `[1] [2]`.
+          choice(token.immediate("["), "["),
+          choice(
+            seq(field("key", $._expression), optional(",")),
+            field(
+              "key",
               alias($._keywords_with_trailing_separator, $.keywords),
             ),
           ),
