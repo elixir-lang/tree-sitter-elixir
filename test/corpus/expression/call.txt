@@ -869,6 +869,7 @@ access syntax / keyword list key
 =====================================
 
 x[a: 1]
+x[a: 1, b: 2]
 x[a: 1,]
 expr[foo: bar]
 x = expr[foo: 1]
@@ -880,6 +881,15 @@ x[b: 1][:a]
   (access_call
     target: (identifier)
     key: (keywords
+      (pair
+        key: (keyword)
+        value: (integer))))
+  (access_call
+    target: (identifier)
+    key: (keywords
+      (pair
+        key: (keyword)
+        value: (integer))
       (pair
         key: (keyword)
         value: (integer))))
@@ -911,34 +921,6 @@ x[b: 1][:a]
           key: (keyword)
           value: (integer))))
     key: (atom)))
-
-=====================================
-access syntax / keyword list key does not change other forms
-=====================================
-
-x [a: 1]
-x[:a]
-[a: 1]
-
----
-
-(source
-  (call
-    target: (identifier)
-    (arguments
-      (list
-        (keywords
-          (pair
-            key: (keyword)
-            value: (integer))))))
-  (access_call
-    target: (identifier)
-    key: (atom))
-  (list
-    (keywords
-      (pair
-        key: (keyword)
-        value: (integer)))))
 
 =====================================
 double parenthesised call

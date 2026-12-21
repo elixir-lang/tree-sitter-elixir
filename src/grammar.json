@@ -6174,22 +6174,8 @@
             "type": "FIELD",
             "name": "key",
             "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_expression"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_keywords_with_trailing_separator"
-                  },
-                  "named": true,
-                  "value": "keywords"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_expression"
             }
           },
           {
