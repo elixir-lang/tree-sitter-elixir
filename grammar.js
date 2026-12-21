@@ -745,7 +745,13 @@ module.exports = grammar({
         seq(
           field("target", $._expression),
           token.immediate("["),
-          field("key", $._expression),
+          field(
+            "key",
+            choice(
+              $._expression,
+              alias($._keywords_with_trailing_separator, $.keywords),
+            ),
+          ),
           "]",
         ),
       ),
