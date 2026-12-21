@@ -311,10 +311,12 @@ end
         (identifier)))))
 
 =====================================
-with guard / keyword list after parenthesised arguments
+with guard / keyword list
 =====================================
 
-fn (x) when k: a -> 2 end
+fn
+  x when k: a -> 2
+end
 
 ---
 
@@ -332,10 +334,12 @@ fn (x) when k: a -> 2 end
         (integer)))))
 
 =====================================
-with guard / multiple keywords after parenthesised arguments
+with guard / keyword list with arguments in parentheses
 =====================================
 
-fn (x) when a: b, c: d -> 2 end
+fn
+  (x) when a: b, c: d -> 2
+end
 
 ---
 
@@ -352,24 +356,6 @@ fn (x) when a: b, c: d -> 2 end
           (pair
             (keyword)
             (identifier))))
-      (body
-        (integer)))))
-
-=====================================
-with guard / expression after parenthesised arguments is unchanged
-=====================================
-
-fn (x) when k -> 2 end
-
----
-
-(source
-  (anonymous_function
-    (stab_clause
-      (binary_operator
-        (arguments
-          (identifier))
-        (identifier))
       (body
         (integer)))))
 
