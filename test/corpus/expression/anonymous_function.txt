@@ -362,6 +362,55 @@ end
         (identifier)))))
 
 =====================================
+with guard / keyword list
+=====================================
+
+fn
+  x when k: a -> 2
+end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (binary_operator
+        (arguments
+          (identifier))
+        (keywords
+          (pair
+            (keyword)
+            (identifier))))
+      (body
+        (integer)))))
+
+=====================================
+with guard / keyword list with arguments in parentheses
+=====================================
+
+fn
+  (x) when a: b, c: d -> 2
+end
+
+---
+
+(source
+  (anonymous_function
+    (stab_clause
+      (binary_operator
+        (arguments
+          (identifier))
+        (keywords
+          (pair
+            (keyword)
+            (identifier))
+          (pair
+            (keyword)
+            (identifier))))
+      (body
+        (integer)))))
+
+=====================================
 pattern matching
 =====================================
 

@@ -827,7 +827,7 @@ module.exports = grammar({
           alias($._stab_clause_arguments_with_parentheses, $.arguments),
         ),
         field("operator", alias($._when, "when")),
-        field("right", $._expression),
+        field("right", choice($._expression, $.keywords)),
       ),
 
     _stab_clause_arguments_without_parentheses_with_guard: ($) =>
@@ -843,7 +843,7 @@ module.exports = grammar({
             alias($._stab_clause_arguments_without_parentheses, $.arguments),
           ),
           field("operator", alias($._when, "when")),
-          field("right", $._expression),
+          field("right", choice($._expression, $.keywords)),
         ),
       ),
 
