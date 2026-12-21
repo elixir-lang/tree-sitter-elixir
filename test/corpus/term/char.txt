@@ -44,12 +44,13 @@ escaped character
 list of char literals
 =====================================
 
-[?a, ?b, ?c]
+[? , ?a, ?b, ?c]
 
 ---
 
 (source
   (list
+    (char)
     (char)
     (char)
     (char)))
@@ -58,24 +59,19 @@ list of char literals
 newline character
 =====================================
 
-x = ?
+?
 
 ---
 
 (source
-  (binary_operator
-    left: (identifier)
-    right: (char)))
+  (char))
 
 =====================================
-space character followed by char in list
+backslash at end of file
 =====================================
 
-[? , ?a]
-
+?\
 ---
 
 (source
-  (list
-    (char)
-    (char)))
+  (char))

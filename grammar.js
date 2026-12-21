@@ -258,7 +258,9 @@ module.exports = grammar({
 
     float: ($) => token(FLOAT),
 
-    char: ($) => /\?([^\\]|\\.)/,
+    // Elixir allows LF but rejects CR in both plain and escaped characters.
+    // A lone backslash at EOF is a plain character.
+    char: ($) => /\?([^\r]|\\[^\r])/,
 
     boolean: ($) => choice("true", "false"),
 
