@@ -44,7 +44,7 @@ escaped character
 list of char literals
 =====================================
 
-[?a, ?b, ?c]
+[? , ?a, ?b, ?c]
 
 ---
 
@@ -52,4 +52,26 @@ list of char literals
   (list
     (char)
     (char)
+    (char)
     (char)))
+
+=====================================
+newline character
+=====================================
+
+?
+
+---
+
+(source
+  (char))
+
+=====================================
+backslash at end of file
+=====================================
+
+?\
+---
+
+(source
+  (char))
