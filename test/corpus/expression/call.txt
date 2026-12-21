@@ -865,6 +865,55 @@ access syntax / precedence with operators
     (atom)))
 
 =====================================
+access syntax / keyword list key
+=====================================
+
+x[a: 1]
+x[a: 1, b: 2]
+x[a: 1,]
+expr[foo: bar]
+x[b: 1][:a]
+
+---
+
+(source
+  (access_call
+    target: (identifier)
+    key: (keywords
+      (pair
+        key: (keyword)
+        value: (integer))))
+  (access_call
+    target: (identifier)
+    key: (keywords
+      (pair
+        key: (keyword)
+        value: (integer))
+      (pair
+        key: (keyword)
+        value: (integer))))
+  (access_call
+    target: (identifier)
+    key: (keywords
+      (pair
+        key: (keyword)
+        value: (integer))))
+  (access_call
+    target: (identifier)
+    key: (keywords
+      (pair
+        key: (keyword)
+        value: (identifier))))
+  (access_call
+    target: (access_call
+      target: (identifier)
+      key: (keywords
+        (pair
+          key: (keyword)
+          value: (integer))))
+    key: (atom)))
+
+=====================================
 double parenthesised call
 =====================================
 
