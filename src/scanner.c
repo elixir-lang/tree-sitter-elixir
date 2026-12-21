@@ -29,7 +29,7 @@ enum TokenType {
 
   BEFORE_UNARY_OPERATOR,
 
-  BEFORE_SPACED_ACCESS,
+  BEFORE_LIST,
 
   NOT_IN,
 
@@ -557,8 +557,7 @@ static bool scan(TSLexer *lexer, const bool *valid_symbols) {
   }
 
   bool starts_with_inline_whitespace = is_inline_whitespace(lexer->lookahead);
-  // Column 0 means the whitespace follows a newline, which ends the expression
-  bool follows_newline = lexer->get_column(lexer) == 0;
+  bool skipped_whitespace = false;
 
   // Skip escaped newlines so we can scan the next line for external tokens.
   while (is_inline_whitespace(lexer->lookahead) || lexer->lookahead == '\\') {
@@ -572,14 +571,14 @@ static bool scan(TSLexer *lexer, const bool *valid_symbols) {
       }
     }
     skip(lexer);
+    skipped_whitespace = true;
   }
 
-  // Space before `[` after an expression, as in `[1] [2]`. Only inline
-  // whitespace counts, so a newline still ends the expression.
-  if (starts_with_inline_whitespace && !follows_newline &&
-      lexer->lookahead == '[' && valid_symbols[BEFORE_SPACED_ACCESS]) {
+  // See Ref 10. in the docs
+  if (skipped_whitespace && lexer->lookahead == '[' &&
+      valid_symbols[BEFORE_LIST]) {
     lexer->mark_end(lexer);
-    lexer->result_symbol = BEFORE_SPACED_ACCESS;
+    lexer->result_symbol = BEFORE_LIST;
     return true;
   }
 

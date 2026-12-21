@@ -798,10 +798,20 @@ map[:key]
     (atom)))
 
 =====================================
-access syntax / does not allow whitespace
+access syntax / whitespace before brackets
 =====================================
 
 map [key]
+Mod.fun [1]
+Mod.fun[1]
+Foo [1]
+foo() [1]
+foo.() [1]
+(foo) [1]
+&1 [:foo]
+[1] [2] [3,]
+foo [1] [2]
+[1] [a: 1]
 
 ---
 
@@ -810,80 +820,75 @@ map [key]
     (identifier)
     (arguments
       (list
-        (identifier)))))
-
-=====================================
-access syntax / allows whitespace after a literal
-=====================================
-
-[1] [2]
-[info] [:foo]
-"a" [2]
-
----
-
-(source
-  (access_call
-    target: (list
-      (integer))
-    key: (integer))
-  (access_call
-    target: (list
-      (identifier))
-    key: (atom))
-  (access_call
-    target: (string
-      (quoted_content))
-    key: (integer)))
-
-=====================================
-access syntax / allows whitespace after a capture
-=====================================
-
-&1 [:foo]
-&1 [2]
-
----
-
-(source
-  (access_call
-    target: (unary_operator
-      operand: (integer))
-    key: (atom))
-  (access_call
-    target: (unary_operator
-      operand: (integer))
-    key: (integer)))
-
-=====================================
-access syntax / whitespace before bracket stays a call after an identifier
-=====================================
-
-x [2]
-foo [1]
-
----
-
-(source
+        (identifier))))
   (call
-    target: (identifier)
+    (dot
+      (alias)
+      (identifier))
     (arguments
       (list
         (integer))))
-  (call
-    target: (identifier)
-    (arguments
+  (access_call
+    (call
+      (dot
+        (alias)
+        (identifier)))
+    (integer))
+  (access_call
+    (alias)
+    (integer))
+  (access_call
+    (call
+      (identifier)
+      (arguments))
+    (integer))
+  (access_call
+    (call
+      (dot
+        (identifier))
+      (arguments))
+    (integer))
+  (access_call
+    (block
+      (identifier))
+    (integer))
+  (access_call
+    (unary_operator
+      (integer))
+    (atom))
+  (access_call
+    (access_call
       (list
+        (integer))
+      (integer))
+    (integer))
+  (call
+    (identifier)
+    (arguments
+      (access_call
+        (list
+          (integer))
+        (integer))))
+  (access_call
+    (list
+      (integer))
+    (keywords
+      (pair
+        (keyword)
         (integer)))))
 
 =====================================
-access syntax / newline before bracket starts a new list
+access syntax / newlines before brackets
 =====================================
 
 [1]
-[2]
-{1}
   [2]
+foo
+  [1]
+[1]\
+  [2]
+foo\
+  [1]
 
 ---
 
@@ -892,10 +897,18 @@ access syntax / newline before bracket starts a new list
     (integer))
   (list
     (integer))
-  (tuple
-    (integer))
+  (identifier)
   (list
-    (integer)))
+    (integer))
+  (access_call
+    (list
+      (integer))
+    (integer))
+  (call
+    (identifier)
+    (arguments
+      (list
+        (integer)))))
 
 =====================================
 access syntax / precedence with dot call

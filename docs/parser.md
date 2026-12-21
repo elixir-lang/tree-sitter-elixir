@@ -292,3 +292,13 @@ right operand of the expression on the previous line.
 The external scanner matches `in`, `and`, `or` and `when` in binary operator
 position. It checks the word boundary before it returns the operator token.
 In `invalid`, the check fails at `v`, so the parser can read the whole identifier.
+
+### Ref 10. Whitespace before brackets
+
+In `foo[1]`, the immediate `[` starts an access. In `foo [1]`, the space
+allows `[1]` to be a list argument. The same applies to `Mod.foo [1]`.
+
+After whitespace or an escaped newline, the scanner emits `_before_list`
+if the parser can start a list at `[`. This selects the list rule. After
+`foo()` or `[1]`, a list argument cannot start, so the parser uses the
+access rule. For example, `foo [1] [2]` parses as `foo([1][2])`.
