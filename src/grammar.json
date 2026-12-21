@@ -734,7 +734,7 @@
     },
     "char": {
       "type": "PATTERN",
-      "value": "\\?(.|\\\\.)"
+      "value": "\\?([^\\r]|\\\\[^\\r])"
     },
     "boolean": {
       "type": "CHOICE",

@@ -19953,7 +19953,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 202:
       if (lookahead == '\\') ADVANCE(395);
       if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(394);
+          lookahead != '\r') ADVANCE(394);
       END_STATE();
     case 203:
       if (lookahead == '^') ADVANCE(402);
@@ -23423,7 +23423,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 395:
       ACCEPT_TOKEN(sym_char);
       if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(394);
+          lookahead != '\r') ADVANCE(394);
       END_STATE();
     case 396:
       ACCEPT_TOKEN(anon_sym_true);
