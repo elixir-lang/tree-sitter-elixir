@@ -247,9 +247,7 @@ module.exports = grammar({
 
     identifier: ($) =>
       choice(
-        // See Ref 6. in the docs. The start class is ID_Start minus uppercase
-        // and titlecase letters, plus `_`. Spelling out \p{Lo} directly makes
-        // tree-sitter 0.24 drop most CJK and Hangul ranges from the lexer.
+        // See Ref 6. in the docs
         /(?:_|[^\P{ID_Start}\p{Lu}\p{Lt}])[\p{ID_Continue}]*[?!]?/u,
         "...",
       ),
